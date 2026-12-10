@@ -1,0 +1,18 @@
+{
+  "name": "100 Cristianos Dijeron",
+  "short_name": "100 Cristianos",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080b25",
+  "theme_color": "#080b25",
+  "description": "Concurso bíblico interactivo para eventos juveniles.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

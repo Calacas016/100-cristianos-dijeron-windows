@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080b25"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><title>100 CRISTIANOS DIJERON</title></head>
+<body><div class="app-shell">
+<header class="topbar"><div class="brand"><span class="brand-mark">100</span><div><b id="showName">CRISTIANOS DIJERON</b><small>EL CONCURSO BÍBLICO</small></div></div><div class="top-actions"><span id="saveState">● Guardado</span><button class="ghost" id="soundToggle">🔊 Audio</button><button class="ghost" id="fullscreenBtn">⛶ Pantalla</button></div></header>
+<main class="layout">
+<section class="stage">
+<div class="stage-head"><div class="round-tag">RONDA <span id="roundNo">1</span></div><div id="questionText" class="question">¡QUE COMIENCE EL CONCURSO!</div><div class="question-count" id="questionCount">PREGUNTA 1</div></div>
+<div class="board" id="board"><div class="board-center"><span>100</span><b>CRISTIANOS</b><small>DIJERON</small></div></div>
+<div class="strikes" id="publicStrikes"><span>✕</span><span>✕</span><span>✕</span></div>
+<div class="team-strip" id="publicTeams"></div>
+<div class="overlay" id="fxOverlay"><div id="fxSymbol">✕</div><p id="fxText">¡ERROR!</p></div>
+<div class="win-overlay" id="winOverlay"><div class="confetti" id="confetti"></div><p class="eyebrow">EL PÚBLICO HA DECIDIDO</p><h1>¡TENEMOS<br>UN GANADOR!</h1><h2 id="winnerName">LOS VALIENTES</h2><div id="winnerScore"></div><button class="primary" id="newGameWin">NUEVA PARTIDA</button></div>
+</section>
+<aside class="control">
+<div class="control-title"><div><span class="eyebrow">CENTRO DE MANDO</span><h2>Presentador</h2></div><button class="tiny" id="openProjector">↗ Abrir público</button></div>
+<div class="teams" id="teamsEditor"></div>
+<div class="toolbar"><button class="primary" id="startBtn">▶ Iniciar partida</button><button id="nextBtn">Siguiente pregunta →</button></div>
+<div class="control-grid"><button id="revealBtn" class="action reveal">✦ Revelar respuesta</button><button id="strikeBtn" class="action strike">✕ Marcar error</button><button id="correctBtn" class="action correct">✓ Correcta</button><button id="switchBtn" class="action">⇄ Cambiar turno</button></div>
+<div class="round-score-tools">
+<div class="round-total">PUNTOS REVELADOS DE ESTA RONDA <strong id="roundPoints">0</strong></div>
+<div class="multiplier-row"><label for="multiplierSelect">Valor de la ronda</label><select id="multiplierSelect"><option value="1">Puntos normales ×1</option><option value="2">Puntos al doble ×2</option><option value="3">Puntos al triple ×3</option></select></div>
+<div id="roundStatus" class="round-status">Puntos revelados listos para sumar</div>
+<div class="round-awards"><button id="sumRoundPoints" class="primary" disabled>＋ Sumar puntos</button><button id="stealPoints" class="action strike" disabled>⚡ Robo de puntos</button></div>
+<small>«Robo de puntos» se habilita al marcar tres errores y entrega el total al equipo contrario.</small>
+</div>
+<div class="score-tools"><label>Sumar / restar puntos manualmente al equipo activo</label><div><input id="pointsInput" type="number" value="10" min="0"><button id="addPoints">+ Sumar</button><button id="subtractPoints">− Restar</button></div></div>
+<div class="admin-tabs"><button class="tab active" data-tab="questions">Preguntas</button><button class="tab" data-tab="settings">Ajustes</button></div>
+<section id="questionsPanel" class="admin-panel">
+<div class="panel-row"><b>Banco de preguntas</b><button id="newQuestion">＋ Nueva</button></div>
+<div class="bulk-import-box">
+<b>⚡ Carga rápida de preguntas</b>
+<p>Pega aquí todas tus preguntas juntas. La app separará automáticamente cada pregunta, sus respuestas y sus puntos.</p>
+<textarea id="bulkQuestions" rows="9" placeholder="1. Menciona algo que un cristiano hace al comenzar el día
+Orar - 30
+Leer la Biblia - 25
+Dar gracias - 20
+
+2. Menciona algo que llevas a la iglesia
+Biblia - 40
+Celular - 25
+Libreta - 20"></textarea>
+<div class="bulk-actions"><button id="pasteClipboard" type="button">📋 Pegar desde portapapeles</button><button id="processBulk" class="primary" type="button">Procesar y cargar preguntas</button></div>
+<small>Formato recomendado: escribe la pregunta en una línea y debajo cada respuesta seguida de un guion y su puntaje. Separa las preguntas con una línea en blanco.</small>
+<div id="bulkStatus" class="bulk-status" aria-live="polite"></div>
+</div>
+<select id="questionSelect"></select><label>Enunciado</label><textarea id="editQuestion" rows="2" placeholder="Escribe la pregunta..."></textarea><div id="answersEditor"></div>
+<div class="panel-row"><button id="saveQuestion" class="primary">Guardar pregunta</button><button id="duplicateQuestion">Duplicar</button><button id="deleteQuestion" class="danger">Eliminar</button></div>
+<div class="panel-row"><button id="exportJson">Exportar JSON</button><label class="file-btn">Importar JSON<input type="file" id="importJson" accept="application/json"></label></div>
+</section>
+<section id="settingsPanel" class="admin-panel hidden">
+<label>Nombre del concurso</label><input id="titleInput" value="100 CRISTIANOS DIJERON">
+<label>Puntos para ganar</label><input id="targetInput" type="number" value="300" min="1">
+<label>Volumen de efectos</label><input id="volumeInput" type="range" min="0" max="1" step=".05" value=".65">
+<div class="panel-row"><button id="testSound">♪ Probar audio</button><button id="resetScores">Reiniciar marcadores</button></div>
+<div class="panel-row"><button id="backupBtn">Descargar respaldo</button><button id="restoreBtn">Restaurar partida</button></div>
+<div class="saved-games-box">
+<b>Mis juegos guardados</b>
+<p>Guarda una partida completa con sus equipos, puntuaciones y preguntas. Podrás continuarla cuando vuelvas a abrir la app.</p>
+<label for="gameName">Nombre del juego</label>
+<input id="gameName" maxlength="50" placeholder="Ej. Noche juvenil diciembre">
+<button id="saveNamedGame" class="primary">Guardar este juego</button>
+<label for="savedGames">Partidas guardadas</label>
+<select id="savedGames"><option>No hay juegos guardados</option></select>
+<div class="panel-row"><button id="loadSavedGame">Abrir juego</button><button id="deleteSavedGame" class="danger">Eliminar</button></div>
+<small id="savedStateMsg" aria-live="polite">Los juegos se guardan en este dispositivo y navegador, sin usuario ni contraseña.</small>
+</div>
+<p class="hint">Para proyectar: conecta la segunda pantalla, pulsa “Abrir público” y arrastra esa ventana al proyector. En iPhone/iPad puedes usar el modo de presentación en esta misma pantalla.</p>
+</section>
+<footer>100 CRISTIANOS DIJERON · Hecho para compartir y jugar</footer>
+</aside></main></div><script src="app.js"></script></body></html>
