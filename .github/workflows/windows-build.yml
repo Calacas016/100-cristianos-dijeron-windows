@@ -1,0 +1,37 @@
+
+name: Crear instalador Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear instalador
+        run: npm run dist
+
+      - name: Publicar instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: 100-Cristianos-Dijeron-Windows-Installer
+          path: dist/*.exe
+          if-no-files-found: error
+  
